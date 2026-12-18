@@ -1,0 +1,77 @@
+# Tell Bing / Yandex / Seznam (IndexNow) which pages changed, after every push to main.
+#
+# Why: GitHub Pages publishes main directly, so search engines only learn about a
+# change when they next crawl. IndexNow lets us tell them right away.
+# The key file /1e0bafe2e6fdc3efcd977427ad692467.txt must stay at the site root.
+name: IndexNow
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    env:
+      HOST: ascendfitness.ai
+      KEY: 1e0bafe2e6fdc3efcd977427ad692467
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Changed page URLs
+        id: urls
+        run: |
+          BEFORE="${{ github.event.before }}"
+          if [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            FILES=$(git ls-files '*.html')
+          else
+            FILES=$(git diff --name-only --diff-filter=AM "$BEFORE" "${{ github.sha }}" -- '*.html' 'llms.txt')
+          fi
+          : > urls.txt
+          for f in $FILES; do
+            case "$f" in 404.html|google*.html|.github/*) continue ;; esac
+            case "$f" in
+              index.html) echo "https://$HOST/" ;;
+              */index.html) echo "https://$HOST/${f%index.html}" ;;
+              *) echo "https://$HOST/$f" ;;
+            esac
+          done | sort -u > urls.txt
+          echo "count=$(wc -l < urls.txt | tr -d ' ')" >> "$GITHUB_OUTPUT"
+          cat urls.txt
+
+      - name: Wait for GitHub Pages to serve this commit
+        if: steps.urls.outputs.count != '0'
+        run: |
+          # Pages usually deploys within a minute or two. The key file must be
+          # live before IndexNow checks it, so wait for it, then a little more.
+          for i in $(seq 1 30); do
+            BODY=$(curl -fsS "https://$HOST/$KEY.txt" || true)
+            if [ "$BODY" = "$KEY" ]; then echo "key file live"; break; fi
+            sleep 20
+          done
+          sleep 60
+
+      - name: Ping IndexNow
+        if: steps.urls.outputs.count != '0'
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request, urllib.error
+          urls = [u for u in open('urls.txt').read().split() if u]
+          body = json.dumps({'host': os.environ['HOST'], 'key': os.environ['KEY'],
+                             'keyLocation': f"https://{os.environ['HOST']}/{os.environ['KEY']}.txt",
+                             'urlList': urls}).encode()
+          req = urllib.request.Request('https://api.indexnow.org/indexnow', data=body,
+                                       headers={'Content-Type': 'application/json; charset=utf-8'})
+          try:
+              code = urllib.request.urlopen(req, timeout=30).status
+          except urllib.error.HTTPError as e:
+              code = e.code
+          print(f'IndexNow answered {code} for {len(urls)} URL(s)')
+          raise SystemExit(0 if code in (200, 202) else 1)
+          PY

@@ -385,3 +385,5 @@ p{margin:0}
 .story.how + .feature{border-top:0}
 .footer-line{margin:10px 0 0;font-size:14px;color:var(--muted)}
 .footer-line a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+/* A store badge inside an article keeps the badge look (prose links are underlined). */
+.prose .store-badge{text-decoration:none;color:var(--badge-ink)}

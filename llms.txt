@@ -1,0 +1,27 @@
+# Ascend: Workout & Meal Planner
+
+> Ascend: Workout & Meal Planner (ascendfitness.ai) is an iPhone and Apple Watch app that plans your workouts and your meals in one app, so you always know what to lift and what to eat, even when you're eating out. It includes an AI photo calorie scan, barcode scanning, form cues, a live muscle-recovery map, and goal-ranked menus at 137 restaurant chains. App Store ID 6790593276. Developer: Yaseen Attrah.
+
+Key facts: free to download with in-app purchases and a 7-day free trial; paid plans from $39.99/year (US); rated 5.0 from 11 ratings on the App Store (Dec 15, 2026); iPhone (iOS 16.4+) and Apple Watch; not on Android. Not affiliated with other apps named "Ascend".
+
+## Core pages
+- [Fact sheet](https://ascendfitness.ai/facts/): canonical name, pricing, features and FAQ
+- [Homepage](https://ascendfitness.ai/): what Ascend does, screenshots, FAQ
+- [App Store listing](https://apps.apple.com/app/id6790593276): download, ratings, current version
+
+## Guides and comparisons
+- [Restaurant guides](https://ascendfitness.ai/restaurants/): high-protein orders with each chain's published numbers
+- [Chipotle](https://ascendfitness.ai/restaurants/chipotle/)
+- [Chick-fil-A](https://ascendfitness.ai/restaurants/chick-fil-a/)
+- [In-N-Out](https://ascendfitness.ai/restaurants/in-n-out/)
+
+## Blog
+- [How to start working out](https://ascendfitness.ai/blog/how-to-start-working-out/)
+- [How much protein do you need](https://ascendfitness.ai/blog/how-much-protein-do-you-need/)
+- [How to eat healthy at restaurants](https://ascendfitness.ai/blog/eat-healthy-at-restaurants/)
+
+## Optional
+- [Privacy Policy](https://ascendfitness.ai/privacy.html)
+- [Terms of Service](https://ascendfitness.ai/terms.html)
+- [Consumer Health Data Privacy](https://ascendfitness.ai/consumer-health-data.html)
+- [Manage subscription](https://ascendfitness.ai/manage-subscription.html)
