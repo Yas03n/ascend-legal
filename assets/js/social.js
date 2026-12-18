@@ -11,5 +11,10 @@ window.ASCEND_SOCIAL = {
   facebook: '',  // ASCEND_FACEBOOK_URL — not created yet
   email: 'mailto:support@ascendfitness.ai',
 };
-// App Store listing (name now "Ascend Fitness & Nutrition"); the id-only URL survives renames.
-window.ASCEND_APP_STORE_URL = 'https://apps.apple.com/app/apple-store/id6790593276?pt=129156151&ct=website&mt=8';
+// App Store listing ("Ascend: Workout & Meal Planner" from 1.1.5); the id-only URL survives renames.
+// ct = the campaign token App Store Connect reports per page: <body data-ct="homepage">, or a
+// data-ct on one link (the homepage footer) to tell two links on the same page apart.
+window.ASCEND_APP_STORE = function (ct) {
+  return 'https://apps.apple.com/app/apple-store/id6790593276?pt=129156151&ct=' + encodeURIComponent(ct || 'website') + '&mt=8';
+};
+window.ASCEND_APP_STORE_URL = window.ASCEND_APP_STORE(document.body && document.body.getAttribute('data-ct'));

@@ -238,7 +238,10 @@
     if (url) { a.setAttribute('href', url); a.removeAttribute('data-missing'); a.hidden = false; }
     else { a.hidden = true; a.setAttribute('data-missing', ''); }
   });
-  if (window.ASCEND_APP_STORE_URL) {
-    document.querySelectorAll('[data-store]').forEach(function (a) { a.setAttribute('href', window.ASCEND_APP_STORE_URL); });
+  if (window.ASCEND_APP_STORE) {
+    var pageCt = document.body.getAttribute('data-ct');
+    document.querySelectorAll('[data-store]').forEach(function (a) {
+      a.setAttribute('href', window.ASCEND_APP_STORE(a.getAttribute('data-ct') || pageCt));
+    });
   }
 })();
