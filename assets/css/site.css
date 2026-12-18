@@ -387,3 +387,5 @@ p{margin:0}
 .footer-line a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 /* A store badge inside an article keeps the badge look (prose links are underlined). */
 .prose .store-badge{text-decoration:none;color:var(--badge-ink)}
+/* Long URLs in a table cell (the fact sheet) wrap instead of pushing the table off a phone screen. */
+.prose td a{overflow-wrap:anywhere}
