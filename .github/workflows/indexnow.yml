@@ -12,6 +12,7 @@ on:
 
 permissions:
   contents: read
+  pages: read
 
 jobs:
   ping:
@@ -28,7 +29,7 @@ jobs:
         id: urls
         run: |
           BEFORE="${{ github.event.before }}"
-          if [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+          if [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ] || [ "${{ github.event_name }}" = "workflow_dispatch" ] || ! git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
             FILES=$(git ls-files '*.html')
           else
             FILES=$(git diff --name-only --diff-filter=AM "$BEFORE" "${{ github.sha }}" -- '*.html' 'llms.txt')
@@ -45,17 +46,24 @@ jobs:
           echo "count=$(wc -l < urls.txt | tr -d ' ')" >> "$GITHUB_OUTPUT"
           cat urls.txt
 
-      - name: Wait for GitHub Pages to serve this commit
+      - name: Wait for GitHub Pages to publish this commit
         if: steps.urls.outputs.count != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          # Pages usually deploys within a minute or two. The key file must be
-          # live before IndexNow checks it, so wait for it, then a little more.
+          # Ping only once Pages has built this exact commit and the key file is live,
+          # so Bing fetches the new pages, not the old ones. Gives up waiting after ~10 min
+          # and pings anyway (a late ping is still useful).
           for i in $(seq 1 30); do
-            BODY=$(curl -fsS "https://$HOST/$KEY.txt" || true)
-            if [ "$BODY" = "$KEY" ]; then echo "key file live"; break; fi
+            BUILD=$(curl -fsS -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+              "https://api.github.com/repos/${{ github.repository }}/pages/builds/latest" || true)
+            STATUS=$(echo "$BUILD" | python3 -c "import json,sys; d=json.load(sys.stdin); print(d.get('status',''), d.get('commit',''))" 2>/dev/null || true)
+            KEYBODY=$(curl -fsS "https://$HOST/$KEY.txt" || true)
+            echo "attempt $i: pages=[$STATUS]"
+            if [ "$STATUS" = "built ${{ github.sha }}" ] && [ "$KEYBODY" = "$KEY" ]; then echo "published"; break; fi
             sleep 20
           done
-          sleep 60
+          sleep 30
 
       - name: Ping IndexNow
         if: steps.urls.outputs.count != '0'
