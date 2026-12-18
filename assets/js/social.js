@@ -18,3 +18,8 @@ window.ASCEND_APP_STORE = function (ct) {
   return 'https://apps.apple.com/app/apple-store/id6790593276?pt=129156151&ct=' + encodeURIComponent(ct || 'website') + '&mt=8';
 };
 window.ASCEND_APP_STORE_URL = window.ASCEND_APP_STORE(document.body && document.body.getAttribute('data-ct'));
+
+// Website analytics (assets/js/analytics.js). Empty = off. Set to the GoatCounter count URL,
+// e.g. 'https://<code>.goatcounter.com/count', once the account exists AND the privacy
+// policy's "This website" line is published.
+window.ASCEND_ANALYTICS = { goatcounter: '' };
