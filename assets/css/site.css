@@ -377,3 +377,11 @@ p{margin:0}
 .miss h1{margin:12px auto 16px}
 .miss p{max-width:42ch;margin:0 auto 28px;color:var(--muted)}
 .miss-actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center}
+
+/* Homepage refresh (2026-12-18): the five feature walkthroughs sit under the
+   "How does Ascend work?" h2 as h3 questions, so they keep the h2 look here. */
+.feature-copy h3{font-size:clamp(28px,3.4vw,44px);font-weight:600;letter-spacing:-.028em;line-height:1.08;margin:10px 0 16px}
+.story.how{padding-bottom:0;text-align:center}
+.story.how + .feature{border-top:0}
+.footer-line{margin:10px 0 0;font-size:14px;color:var(--muted)}
+.footer-line a{color:inherit;text-decoration:underline;text-underline-offset:3px}
