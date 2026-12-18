@@ -46,7 +46,165 @@
 <link rel="preload" as="image" type="image/avif" fetchpriority="high" media="(prefers-color-scheme: light)" imagesrcset="/assets/img/screens/home-light-500.avif 500w, /assets/img/screens/home-light.avif 780w" imagesizes="(min-width: 901px) 300px, 280px">
 <link rel="stylesheet" href="/assets/css/site.css">
 <script>document.documentElement.classList.add("js");</script>
-<!--JSONLD-->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://ascendfitness.ai/#organization",
+      "name": "Ascend",
+      "alternateName": "Ascend: Workout & Meal Planner",
+      "url": "https://ascendfitness.ai/",
+      "logo": "https://ascendfitness.ai/assets/img/logo.png",
+      "email": "support@ascendfitness.ai",
+      "founder": {
+        "@type": "Person",
+        "name": "Yaseen Attrah"
+      },
+      "sameAs": [
+        "https://apps.apple.com/app/id6790593276",
+        "https://www.instagram.com/ascend.ios",
+        "https://www.tiktok.com/@ascend.ios",
+        "https://www.youtube.com/@Ascend-iOS"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://ascendfitness.ai/#website",
+      "url": "https://ascendfitness.ai/",
+      "name": "Ascend: Workout & Meal Planner",
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://ascendfitness.ai/#organization"
+      }
+    },
+    {
+      "@type": [
+        "MobileApplication",
+        "SoftwareApplication"
+      ],
+      "@id": "https://ascendfitness.ai/#app",
+      "name": "Ascend: Workout & Meal Planner",
+      "alternateName": [
+        "Ascend",
+        "Ascend Fitness & Nutrition"
+      ],
+      "url": "https://ascendfitness.ai/",
+      "sameAs": "https://apps.apple.com/app/id6790593276",
+      "installUrl": "https://apps.apple.com/app/id6790593276",
+      "operatingSystem": "iOS 16.4 or later; watchOS",
+      "applicationCategory": "HealthApplication",
+      "applicationSubCategory": "Health & Fitness",
+      "datePublished": "2026-09-24",
+      "softwareVersion": "1.1.4",
+      "image": "https://ascendfitness.ai/assets/img/icon-512.png",
+      "screenshot": [
+        "https://ascendfitness.ai/assets/img/screens/home.png",
+        "https://ascendfitness.ai/assets/img/screens/eating-out-grid.png",
+        "https://ascendfitness.ai/assets/img/screens/session.png",
+        "https://ascendfitness.ai/assets/img/screens/recovery.png"
+      ],
+      "description": "Ascend is the AI coach that plans your workouts and your meals in one app, so you always know what to lift and what to eat, even when you're eating out.",
+      "featureList": [
+        "Personalized workout plans from your goal, equipment, days and session length",
+        "Form cues and demo videos for every exercise",
+        "Live muscle-recovery map",
+        "AI photo meal scan for calories and macros",
+        "Barcode scanning",
+        "Weekly meal plans with grocery list",
+        "Goal-ranked menus at 137 restaurant chains",
+        "Apple Health and Apple Watch support",
+        "Forgiving streak"
+      ],
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "description": "Free to download. In-app purchases from $39.99/year; All Access $74.99/year or $14.99/month (US standard price); 7-day free trial."
+      },
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "5.0",
+        "ratingCount": "11",
+        "bestRating": "5",
+        "worstRating": "1"
+      },
+      "author": {
+        "@id": "https://ascendfitness.ai/#organization"
+      },
+      "publisher": {
+        "@id": "https://ascendfitness.ai/#organization"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://ascendfitness.ai/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://ascendfitness.ai/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is Ascend: Workout & Meal Planner?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ascend: Workout & Meal Planner is an iPhone app (with Apple Watch support) that plans your workouts and your meals in one place. It also scans meal photos for calories and macros and shows what to order at 137 restaurant chains."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much does Ascend cost?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ascend is free to download with a 7-day free trial. Paid plans start at $39.99 a year, and All Access (everything) is $74.99 a year or $14.99 a month at the standard US price."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is Ascend good for beginners?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Every exercise has form cues and a demo video, plans adapt to your equipment and schedule, and the streak forgives rest days and one missed planned day a week."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can Ascend tell me what to eat at restaurants?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Ascend ranks menu items at 137 restaurant chains for your goal, shows calories and macros, and lets you modify the order to see how the numbers change."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Ascend count calories from a photo?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Snap a photo of your plate and Ascend estimates calories, protein, carbs and fat; you can adjust the portion before saving. It also scans barcodes."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Ascend work with Apple Health and Apple Watch?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Ascend reads steps, sleep and active energy from Apple Health with your permission, and it supports Apple Watch."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <body data-ct="homepage">
 <a class="skip" href="#main">Skip to content</a>
