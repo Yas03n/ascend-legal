@@ -20,6 +20,12 @@ Key facts: free to download with in-app purchases and a 7-day free trial; paid p
 - [Starbucks](https://ascendfitness.ai/restaurants/starbucks/)
 - [Wendy's](https://ascendfitness.ai/restaurants/wendys/)
 - [Panda Express](https://ascendfitness.ai/restaurants/panda-express/)
+- [High-protein fast food](https://ascendfitness.ai/healthy-fast-food/): top high-protein and under-500-calorie orders across 13 verified restaurant chains
+- [Popeyes](https://ascendfitness.ai/restaurants/popeyes/)
+- [Panera Bread](https://ascendfitness.ai/restaurants/panera-bread/)
+- [Jersey Mike's](https://ascendfitness.ai/restaurants/jersey-mikes/)
+- [CAVA](https://ascendfitness.ai/restaurants/cava/)
+- [Sweetgreen](https://ascendfitness.ai/restaurants/sweetgreen/)
 
 ## Blog
 - [How to start working out](https://ascendfitness.ai/blog/how-to-start-working-out/)
