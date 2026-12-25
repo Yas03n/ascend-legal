@@ -21,7 +21,8 @@ Key facts: free to download with in-app purchases and a 7-day free trial; paid p
 - [Starbucks](https://ascendfitness.ai/restaurants/starbucks/)
 - [Wendy's](https://ascendfitness.ai/restaurants/wendys/)
 - [Panda Express](https://ascendfitness.ai/restaurants/panda-express/)
-- [High-protein fast food](https://ascendfitness.ai/healthy-fast-food/): top high-protein and under-500-calorie orders across 18 verified restaurant chains
+- [High-protein fast food](https://ascendfitness.ai/healthy-fast-food/): top high-protein and under-500-calorie orders across 23 verified restaurant chains
+- [Fast food calorie calculator](https://ascendfitness.ai/tools/restaurant-macro-builder/): add verified calories, protein, carbs, and fat from 23 restaurant guides
 - [Popeyes](https://ascendfitness.ai/restaurants/popeyes/)
 - [Panera Bread](https://ascendfitness.ai/restaurants/panera-bread/)
 - [Jersey Mike's](https://ascendfitness.ai/restaurants/jersey-mikes/)
@@ -32,6 +33,11 @@ Key facts: free to download with in-app purchases and a 7-day free trial; paid p
 - [Five Guys](https://ascendfitness.ai/restaurants/five-guys/)
 - [Shake Shack](https://ascendfitness.ai/restaurants/shake-shack/)
 - [Raising Cane's](https://ascendfitness.ai/restaurants/raising-canes/)
+- [Burger King](https://ascendfitness.ai/restaurants/burger-king/)
+- [Domino's](https://ascendfitness.ai/restaurants/dominos/)
+- [Dunkin'](https://ascendfitness.ai/restaurants/dunkin/)
+- [Sonic](https://ascendfitness.ai/restaurants/sonic/)
+- [Buffalo Wild Wings](https://ascendfitness.ai/restaurants/buffalo-wild-wings/)
 
 ## Blog
 - [How to start working out](https://ascendfitness.ai/blog/how-to-start-working-out/)

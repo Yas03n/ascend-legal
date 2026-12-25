@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fast Food Calorie &amp; Macro Calculator | Ascend: Workout &amp; Meal Planner</title>
+<meta name="description" content="Free fast food calorie calculator for 23 verified restaurant chains. Add published calories, protein, carbs, and fat, then compare the meal with your calorie and protein targets.">
+<meta name="theme-color" content="#06070b">
+<meta name="color-scheme" content="dark light">
+<script>
+/* Theme before first paint (no flash): the visitor's saved pick, else the
+   device's light/dark setting. Storage can throw (private mode) — fall back. */
+(function () {
+  var t = null;
+  try { t = localStorage.getItem('ascend-theme'); } catch (e) {}
+  if (t !== 'light' && t !== 'dark') {
+    t = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+  }
+  document.documentElement.setAttribute('data-theme', t);
+  var m = document.querySelector('meta[name="theme-color"]');
+  if (m) m.setAttribute('content', t === 'light' ? '#f5f5f7' : '#06070b');
+})();
+</script>
+<meta name="apple-itunes-app" content="app-id=6790593276">
+<link rel="canonical" href="https://ascendfitness.ai/tools/restaurant-macro-builder/">
+
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/img/icon-192.png">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ascend">
+<meta property="og:title" content="Fast Food Calorie &amp; Macro Calculator | Ascend: Workout &amp; Meal Planner">
+<meta property="og:description" content="Free fast food calorie calculator for 23 verified restaurant chains. Add published calories, protein, carbs, and fat, then compare the meal with your calorie and protein targets.">
+<meta property="og:url" content="https://ascendfitness.ai/tools/restaurant-macro-builder/">
+<meta property="og:image" content="https://ascendfitness.ai/assets/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Ascend logo beside an iPhone showing the Ascend Home screen">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Fast Food Calorie &amp; Macro Calculator | Ascend: Workout &amp; Meal Planner">
+<meta name="twitter:description" content="Free fast food calorie calculator for 23 verified restaurant chains. Add published calories, protein, carbs, and fat, then compare the meal with your calorie and protein targets.">
+<meta name="twitter:image" content="https://ascendfitness.ai/assets/img/og.jpg">
+<meta name="twitter:image:alt" content="The Ascend logo beside an iPhone showing the Ascend Home screen">
+<link rel="stylesheet" href="/assets/css/site.css">
+<style>
+.prose.tool-wide{max-width:920px}
+.macro-builder{display:grid;gap:16px;margin:1.2em 0 1.8em}
+.macro-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:16px}
+.macro-card{border:1px solid var(--hairline);border-radius:var(--r-card);background:var(--surface);padding:16px}
+.macro-card h2,.macro-card h3{margin-top:0}
+.macro-controls{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.macro-builder label{display:block;font-size:14px;color:var(--muted);margin:0 0 6px}
+.macro-builder select,.macro-builder input[type="search"],.macro-builder input[type="number"]{width:100%;padding:10px 12px;border-radius:12px;border:1px solid var(--border-light);background:var(--bg);color:var(--ink);font:inherit}
+.item-list{max-height:420px;overflow:auto;border:1px solid var(--hairline);border-radius:12px}
+.item-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--hairline)}
+.item-row:last-child{border-bottom:0}
+.item-row strong{display:block;font-size:15px}
+.item-meta{color:var(--muted);font-size:13px;margin-top:3px}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button,.reset-btn{min-width:36px;height:36px;border-radius:10px;border:1px solid var(--border-light);background:var(--bg);color:var(--ink);font:inherit;cursor:pointer}
+.qty span{min-width:1.4em;text-align:center}
+.totals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.totals div{border:1px solid var(--hairline);border-radius:12px;padding:10px}
+.totals small{display:block;color:var(--muted);font-size:12px}
+.totals strong{font-size:20px}
+.bar{height:10px;border-radius:999px;background:var(--surface-2);overflow:hidden;margin:6px 0 12px}
+.bar > span{display:block;height:100%;width:0;background:var(--accent)}
+.tray-empty{color:var(--muted);margin:0}
+.guide-link{display:inline-block;margin-top:8px}
+@media (max-width:800px){.macro-grid,.macro-controls{grid-template-columns:1fr}}
+</style>
+<script>document.documentElement.classList.add("js");</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Fast Food Calorie & Macro Calculator",
+      "url": "https://ascendfitness.ai/tools/restaurant-macro-builder/",
+      "applicationCategory": "HealthApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "description": "Free fast food calorie calculator that adds verified calories, protein, carbs, and fat from 23 restaurant chain guides on ascendfitness.ai.",
+      "publisher": {
+        "@type": "Organization",
+        "name": "Ascend",
+        "url": "https://ascendfitness.ai/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://ascendfitness.ai/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Fast Food Calorie & Macro Calculator",
+          "item": "https://ascendfitness.ai/tools/restaurant-macro-builder/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Where do the calculator numbers come from?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Every calorie, protein, carb, and fat value is copied from a verified restaurant table on ascendfitness.ai or from the Wave 4 first-party nutrition set checked December 25, 2026. The calculator adds those published rows and does not estimate missing macros."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if a chain guide did not publish carbs or fat?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Chipotle and Chick-fil-A tables on this site list calories and protein only, and the In-N-Out table lists calories, protein, and carbs. If a selected item is missing a macro, the tray shows that total as not listed instead of filling in a guess."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does this calculator include every item on each menu?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. It includes the verified slice of items already published on the 23 restaurant guides. Open the selected chain’s full guide for the source, document date, and the same rows in a table."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How is protein per 100 kcal calculated?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The tray divides total protein grams by total calories, then multiplies by 100. That figure shows protein density without using a percentage."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Ascend include these 23 chains?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Ascend: Workout & Meal Planner ranks menus at 137 restaurant chains, including these 23. This page quotes verified published numbers, and the app sorts the wider menu for your goal."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body data-ct="restaurant-macro-builder">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Ascend home"><img src="/assets/img/mark-96.png" width="28" height="22" alt="Ascend logo">Ascend</a>
+    <nav aria-label="Primary">
+      <ul class="nav-links">
+        <li><a href="/#training">Training</a></li>
+        <li><a href="/#recovery">Recovery</a></li>
+        <li><a href="/#nutrition">Meals</a></li>
+        <li><a href="/#eating-out">Eating out</a></li>
+        <li><a href="/#progress">Progress</a></li>
+        <li><a href="/blog/">Blog</a></li>
+      </ul>
+    </nav>
+    <div class="nav-actions">
+      <a class="nav-text" href="/blog/">Blog</a>
+      <button class="theme-toggle" type="button" role="switch" aria-checked="true" aria-label="Dark mode" title="Switch between light and dark">
+        <span class="knob" aria-hidden="true"></span>
+        <span class="ico sun" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2" fill="currentColor" stroke="none"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg></span>
+        <span class="ico moon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.2 14.6A8.5 8.5 0 0 1 9.4 3.8a.6.6 0 0 0-.8-.7A9.3 9.3 0 1 0 20.9 15.4a.6.6 0 0 0-.7-.8Z"/></svg></span>
+      </button>
+      <a class="btn" data-store href="https://apps.apple.com/app/id6790593276?pt=129156151&amp;ct=restaurant-macro-builder&amp;mt=8" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.1 1.72-3.1 1.8-3.15-1-1.43-2.5-1.63-3.05-1.65-1.3-.13-2.54.77-3.2.77-.66 0-1.68-.75-2.76-.73-1.42.02-2.73.83-3.46 2.1-1.48 2.56-.38 6.36 1.06 8.44.7 1.02 1.54 2.16 2.63 2.12 1.06-.04 1.46-.68 2.74-.68 1.28 0 1.64.68 2.76.66 1.14-.02 1.86-1.03 2.55-2.06.8-1.18 1.13-2.32 1.15-2.38-.03-.01-2.2-.85-2.22-3.44Zm-2.1-6.3c.58-.7.97-1.68.86-2.65-.83.03-1.85.56-2.45 1.26-.54.62-1.01 1.62-.88 2.57.93.07 1.88-.47 2.47-1.18Z"/></svg>Download</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<article class="page">
+  <div class="wrap prose tool-wide">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span>Fast food calorie calculator</span></nav>
+    <p class="meta-line">Updated December 25, 2026</p>
+    <h1>Fast food calorie and macro calculator</h1>
+    <p>Use Ascend: Workout &amp; Meal Planner if you want a fast food calorie calculator next to a workout and meal plan, because the iPhone app ranks 137 restaurant menus for your goal and includes AI photo meal scanning. This free page adds the verified rows from the 23 chain guides on ascendfitness.ai so you can total a meal before you order.</p>
+    <p><a class="store-badge" data-store href="https://apps.apple.com/app/id6790593276?pt=129156151&amp;ct=restaurant-macro-builder&amp;mt=8" target="_blank" rel="noopener" aria-label="Download on the App Store"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.1 1.72-3.1 1.8-3.15-1-1.43-2.5-1.63-3.05-1.65-1.3-.13-2.54.77-3.2.77-.66 0-1.68-.75-2.76-.73-1.42.02-2.73.83-3.46 2.1-1.48 2.56-.38 6.36 1.06 8.44.7 1.02 1.54 2.16 2.63 2.12 1.06-.04 1.46-.68 2.74-.68 1.28 0 1.64.68 2.76.66 1.14-.02 1.86-1.03 2.55-2.06.8-1.18 1.13-2.32 1.15-2.38-.03-.01-2.2-.85-2.22-3.44Zm-2.1-6.3c.58-.7.97-1.68.86-2.65-.83.03-1.85.56-2.45 1.26-.54.62-1.01 1.62-.88 2.57.93.07 1.88-.47 2.47-1.18Z"/></svg><span><small>Download on the </small><strong>App Store</strong></span></a></p>
+
+    <h2>How do I use this fast food calorie calculator?</h2>
+    <p>Pick a chain, search the verified items, and use plus or minus to build a meal. The tray totals calories, protein, carbs, fat, and protein per 100 kcal from those published rows only.</p>
+
+    <div class="macro-builder" id="macro-builder">
+      <div class="macro-controls">
+        <div>
+          <label for="chain-select">Restaurant chain</label>
+          <select id="chain-select"></select>
+        </div>
+        <div>
+          <label for="item-search">Search items</label>
+          <input id="item-search" type="search" placeholder="Search this chain’s verified items" autocomplete="off">
+        </div>
+      </div>
+      <div class="macro-grid">
+        <section class="macro-card" aria-labelledby="items-heading">
+          <h3 id="items-heading">Verified items</h3>
+          <p class="item-meta" id="item-count"></p>
+          <div class="item-list" id="item-list" role="list"></div>
+        </section>
+        <section class="macro-card" aria-labelledby="tray-heading">
+          <h3 id="tray-heading">Meal tray</h3>
+          <div id="tray"></div>
+          <div class="totals" aria-live="polite">
+            <div><small>Calories</small><strong id="tot-cal">0</strong></div>
+            <div><small>Protein (g)</small><strong id="tot-pro">0</strong></div>
+            <div><small>Carbs (g)</small><strong id="tot-carb">0</strong></div>
+            <div><small>Fat (g)</small><strong id="tot-fat">0</strong></div>
+            <div><small>Protein per 100 kcal</small><strong id="tot-dens">—</strong></div>
+          </div>
+          <p class="item-meta" id="macro-note"></p>
+          <label for="cal-target">Calorie target</label>
+          <input id="cal-target" type="number" min="0" step="1" value="600" inputmode="numeric">
+          <div class="bar" aria-hidden="true"><span id="cal-bar"></span></div>
+          <p class="item-meta" id="cal-status">0 of 600 calories</p>
+          <label for="pro-target">Protein target (g)</label>
+          <input id="pro-target" type="number" min="0" step="1" value="40" inputmode="numeric">
+          <div class="bar" aria-hidden="true"><span id="pro-bar"></span></div>
+          <p class="item-meta" id="pro-status">0 of 40 g protein</p>
+          <p><button class="reset-btn" type="button" id="reset-meal">Reset meal</button></p>
+          <a class="guide-link" id="guide-link" href="/restaurants/chipotle/">Open the full Chipotle guide</a>
+        </section>
+      </div>
+    </div>
+
+    <h2>Which chains are in this calculator?</h2>
+    <p>The calculator covers the 23 verified restaurant guides on ascendfitness.ai, from Chipotle through Buffalo Wild Wings. Each number is copied from that chain’s published table on this site or from the Wave 4 verification set checked December 25, 2026.</p>
+
+    <h2>Why does this calculator show protein per 100 kcal?</h2>
+    <p>Protein per 100 kcal shows how much protein a meal delivers for its calories, without using a percentage. If a guide did not publish carbs or fat for an item, the tray leaves that total blank instead of estimating it.</p>
+
+    <h2>How does this compare with Nutritionix and fastfoodnutrition.org?</h2>
+    <p>Nutritionix and fastfoodnutrition.org are strong for quick web-only lookups across many chains. Ascend: Workout &amp; Meal Planner pairs 137 restaurant chain menus with rule-based workout and meal plans plus AI photo meal scanning in one iPhone app.</p>
+
+    <h2>Can I set a calorie and protein target?</h2>
+    <p>Yes. Enter a meal or daily calorie target and a protein target, and the bars fill as you add items. Reset clears the tray and keeps the chain you selected.</p>
+
+    <h2>Where do these calculator numbers come from?</h2>
+    <p>The figures come from the verified restaurant guides on ascendfitness.ai, which quote each chain’s own nutrition PDF or official nutrition page. A restaurant order can still differ if the portion or the recipe is not the published item.</p>
+    <p>This is not the whole menu, and it is not medical advice. It is addition. Compare orders across chains on the <a href="/healthy-fast-food/">high-protein fast food</a> page, or browse every verified guide on <a href="/restaurants/">Restaurants</a>.</p>
+
+<div class="cta-band">
+  <h2>Want these menus ranked for your goal?</h2>
+  <p>Ascend: Workout &amp; Meal Planner ranks restaurant menus at 137 chains, including the 23 guides in this calculator, so higher-protein options for your goal are easier to find. Workout plans in the app are rule-based. Photo meal scanning is the AI feature.</p>
+  <p><a class="store-badge" data-store href="https://apps.apple.com/app/id6790593276?pt=129156151&amp;ct=restaurant-macro-builder&amp;mt=8" target="_blank" rel="noopener" aria-label="Download on the App Store"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.1 1.72-3.1 1.8-3.15-1-1.43-2.5-1.63-3.05-1.65-1.3-.13-2.54.77-3.2.77-.66 0-1.68-.75-2.76-.73-1.42.02-2.73.83-3.46 2.1-1.48 2.56-.38 6.36 1.06 8.44.7 1.02 1.54 2.16 2.63 2.12 1.06-.04 1.46-.68 2.74-.68 1.28 0 1.64.68 2.76.66 1.14-.02 1.86-1.03 2.55-2.06.8-1.18 1.13-2.32 1.15-2.38-.03-.01-2.2-.85-2.22-3.44Zm-2.1-6.3c.58-.7.97-1.68.86-2.65-.83.03-1.85.56-2.45 1.26-.54.62-1.01 1.62-.88 2.57.93.07 1.88-.47 2.47-1.18Z"/></svg><span><small>Download on the </small><strong>App Store</strong></span></a></p>
+</div>
+
+    <h2>Which questions come up most about this calculator?</h2>
+    <p>The questions below cover the source, missing macros, menu coverage, protein density, and whether Ascend includes these chains. The visible answers are the same text as the FAQ structured data on this page.</p>
+<div class="faq-item"><h3>Where do the calculator numbers come from?</h3><p>Every calorie, protein, carb, and fat value is copied from a verified restaurant table on ascendfitness.ai or from the Wave 4 first-party nutrition set checked December 25, 2026. The calculator adds those published rows and does not estimate missing macros.</p></div>
+<div class="faq-item"><h3>What if a chain guide did not publish carbs or fat?</h3><p>Chipotle and Chick-fil-A tables on this site list calories and protein only, and the In-N-Out table lists calories, protein, and carbs. If a selected item is missing a macro, the tray shows that total as not listed instead of filling in a guess.</p></div>
+<div class="faq-item"><h3>Does this calculator include every item on each menu?</h3><p>No. It includes the verified slice of items already published on the 23 restaurant guides. Open the selected chain’s full guide for the source, document date, and the same rows in a table.</p></div>
+<div class="faq-item"><h3>How is protein per 100 kcal calculated?</h3><p>The tray divides total protein grams by total calories, then multiplies by 100. That figure shows protein density without using a percentage.</p></div>
+<div class="faq-item"><h3>Does Ascend include these 23 chains?</h3><p>Yes. Ascend: Workout &amp; Meal Planner ranks menus at 137 restaurant chains, including these 23. This page quotes verified published numbers, and the app sorts the wider menu for your goal.</p></div>
+    <p class="disclaimer">This is general information, not medical advice. Talk with a doctor or a registered dietitian before you change how you train or eat, especially if you have a health condition, are pregnant, or have been told to limit protein.</p>
+    <p class="disclaimer">Ascend is not affiliated with any restaurant chain named on this page. Nutritionix and fastfoodnutrition.org are trademarks of their owners.</p>
+    <p>Also see <a href="/healthy-fast-food/">high-protein fast food</a>, <a href="/restaurants/">all restaurant guides</a>, and <a href="/facts/">the Ascend fact sheet</a>.</p>
+  </div>
+</article>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div>
+        <a class="brand" href="/" aria-label="Ascend home"><img src="/assets/img/mark-96.png" width="30" height="24" alt="Ascend logo" loading="lazy">Ascend</a>
+        <div class="socials">
+          <a data-social="instagram" href="https://www.instagram.com/ascend.ios" target="_blank" rel="noopener" aria-label="Ascend on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2.2c3.2 0 3.6 0 4.9.07 1.2.06 1.8.25 2.2.42.56.22.96.48 1.38.9.42.42.68.82.9 1.38.17.42.36 1.05.42 2.2.06 1.3.07 1.7.07 4.9s0 3.6-.07 4.9c-.06 1.2-.25 1.8-.42 2.2a3.7 3.7 0 0 1-.9 1.38c-.42.42-.82.68-1.38.9-.42.17-1.05.36-2.2.42-1.3.06-1.7.07-4.9.07s-3.6 0-4.9-.07c-1.2-.06-1.8-.25-2.2-.42a3.7 3.7 0 0 1-1.38-.9 3.7 3.7 0 0 1-.9-1.38c-.17-.42-.36-1.05-.42-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.07-4.9c.06-1.2.25-1.8.42-2.2.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.17 1.05-.36 2.2-.42C8.4 2.2 8.8 2.2 12 2.2Zm0 4.86a4.94 4.94 0 1 1 0 9.88 4.94 4.94 0 0 1 0-9.88Zm0 1.8a3.14 3.14 0 1 0 0 6.28 3.14 3.14 0 0 0 0-6.28Zm5.15-2.3a1.15 1.15 0 1 1 0 2.3 1.15 1.15 0 0 1 0-2.3Z"/></svg></a>
+          <a data-social="tiktok" href="https://www.tiktok.com/@ascend.ios" target="_blank" rel="noopener" aria-label="Ascend on TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.8 2h-3.1v13.4a2.84 2.84 0 0 1-2.83 2.83 2.84 2.84 0 0 1-2.83-2.83 2.85 2.85 0 0 1 2.83-2.84c.29 0 .57.05.84.13V9.5a6.1 6.1 0 0 0-.84-.06A6.04 6.04 0 0 0 4.83 15.4a6.04 6.04 0 0 0 6.04 6.03 6.04 6.04 0 0 0 6.03-6.03V8.71a7.7 7.7 0 0 0 4.27 1.28V6.9a4.9 4.9 0 0 1-4.37-4.9Z"/></svg></a>
+          <a data-social="youtube" href="#" hidden data-missing target="_blank" rel="noopener" aria-label="Ascend on YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 7.2a2.9 2.9 0 0 0-2-2C19.2 4.7 12 4.7 12 4.7s-7.2 0-9 .5a2.9 2.9 0 0 0-2 2C.5 9 .5 12 .5 12s0 3 .5 4.8a2.9 2.9 0 0 0 2 2c1.8.5 9 .5 9 .5s7.2 0 9-.5a2.9 2.9 0 0 0 2-2c.5-1.8.5-4.8.5-4.8s0-3-.5-4.8ZM9.7 15.1V8.9l6 3.1-6 3.1Z"/></svg></a>
+          <a data-social="x" href="#" hidden data-missing target="_blank" rel="noopener" aria-label="Ascend on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 3h3.1l-6.8 7.8L21.8 21h-6.3l-4.9-6.4L5 21H1.9l7.3-8.3L1.5 3H8l4.4 5.9L17.5 3Zm-1.1 16.2h1.7L7 4.7H5.2l11.2 14.5Z"/></svg></a>
+          <a data-social="facebook" href="#" hidden data-missing target="_blank" rel="noopener" aria-label="Ascend on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 22v-8.2h2.8l.4-3.3h-3.2V8.4c0-.9.3-1.6 1.6-1.6h1.7V3.9c-.3 0-1.3-.1-2.5-.1-2.5 0-4.1 1.5-4.1 4.2v2.5H7.4v3.3h2.8V22h3.3Z"/></svg></a>
+          <a data-social="email" href="mailto:support@ascendfitness.ai" aria-label="Email Ascend support"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Zm.4 2.2 7.1 5.32a.9.9 0 0 0 1.05 0l7.05-5.32A.6.6 0 0 0 19.4 7H4.6a.6.6 0 0 0-.2.2ZM20 9.25l-6.55 4.93a2.7 2.7 0 0 1-3.15 0L4 9.4V17a.6.6 0 0 0 .6.6h14.8a.6.6 0 0 0 .6-.6V9.25Z"/></svg></a>
+        </div>
+      </div>
+      <nav aria-label="Footer">
+        <a href="/">Home</a>
+        <a href="/blog/">Blog</a>
+        <a href="/restaurants/">Restaurants</a>
+        <a href="/facts/">Facts &amp; press</a>
+        <a href="mailto:support@ascendfitness.ai">support@ascendfitness.ai</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Service</a>
+        <a href="/consumer-health-data.html">Consumer Health Data</a>
+        <a href="/manage-subscription.html">Manage subscription</a>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> Ascend · Operated by Yaseen Attrah</span>
+      <span>Apple, the Apple logo and App Store are trademarks of Apple Inc.</span>
+    </div>
+  </div>
+</footer>
+<script src="/assets/js/social.js" defer></script>
+<script src="/assets/js/site.js" defer></script>
+<script src="/assets/js/analytics.js" defer></script>
+<script type="application/json" id="macro-data">[{"slug": "chipotle", "name": "Chipotle", "guide": "/restaurants/chipotle/", "items": [{"name": "Chicken (4 oz)", "calories": 180, "protein": 32, "carbs": null, "fat": null}, {"name": "Barbacoa (4 oz)", "calories": 170, "protein": 24, "carbs": null, "fat": null}, {"name": "Carnitas (4 oz)", "calories": 210, "protein": 23, "carbs": null, "fat": null}, {"name": "Steak (4 oz)", "calories": 150, "protein": 21, "carbs": null, "fat": null}, {"name": "Black beans (4 oz)", "calories": 130, "protein": 8, "carbs": null, "fat": null}, {"name": "Pinto beans (4 oz)", "calories": 130, "protein": 8, "carbs": null, "fat": null}, {"name": "Sofritas (4 oz)", "calories": 150, "protein": 8, "carbs": null, "fat": null}, {"name": "Flour tortilla, burrito (1)", "calories": 320, "protein": 8, "carbs": null, "fat": null}, {"name": "Cheese (1 oz)", "calories": 110, "protein": 6, "carbs": null, "fat": null}, {"name": "Cilantro-lime white rice (4 oz)", "calories": 210, "protein": 4, "carbs": null, "fat": null}, {"name": "Guacamole, side or topping (4 oz)", "calories": 230, "protein": 2, "carbs": null, "fat": null}, {"name": "Fajita vegetables (2 oz)", "calories": 20, "protein": 1, "carbs": null, "fat": null}, {"name": "Supergreens salad mix (3 oz)", "calories": 15, "protein": 1, "carbs": null, "fat": null}, {"name": "Chips, regular (4 oz)", "calories": 540, "protein": 7, "carbs": null, "fat": null}]}, {"slug": "chick-fil-a", "name": "Chick-fil-A", "guide": "/restaurants/chick-fil-a/", "items": [{"name": "Grilled Nuggets, 8 count (95 g)", "calories": 130, "protein": 25, "carbs": null, "fat": null}, {"name": "Grilled Nuggets, 12 count (142 g)", "calories": 200, "protein": 38, "carbs": null, "fat": null}, {"name": "Grilled Chicken Sandwich (206 g)", "calories": 390, "protein": 28, "carbs": null, "fat": null}, {"name": "Grilled Chicken Club Sandwich (237 g)", "calories": 520, "protein": 37, "carbs": null, "fat": null}, {"name": "Egg White Grill (172 g)", "calories": 300, "protein": 27, "carbs": null, "fat": null}, {"name": "Cobb Salad with grilled filet, warm (368 g)", "calories": 600, "protein": 35, "carbs": null, "fat": null}, {"name": "Cobb Salad, standard (411 g)", "calories": 830, "protein": 41, "carbs": null, "fat": null}]}, {"slug": "in-n-out", "name": "In-N-Out", "guide": "/restaurants/in-n-out/", "items": [{"name": "Hamburger", "calories": 360, "protein": 16, "carbs": 38, "fat": null}, {"name": "Hamburger, mustard and ketchup instead of spread", "calories": 300, "protein": 16, "carbs": 38, "fat": null}, {"name": "Hamburger, Protein Style", "calories": 210, "protein": 12, "carbs": 9, "fat": null}, {"name": "Cheeseburger", "calories": 430, "protein": 20, "carbs": 40, "fat": null}, {"name": "Cheeseburger, Protein Style", "calories": 280, "protein": 16, "carbs": 11, "fat": null}, {"name": "Double-Double", "calories": 610, "protein": 34, "carbs": 42, "fat": null}, {"name": "Double-Double, Protein Style", "calories": 460, "protein": 30, "carbs": 12, "fat": null}, {"name": "French fries", "calories": 360, "protein": 6, "carbs": 49, "fat": null}, {"name": "Chocolate shake, 15 fl oz", "calories": 610, "protein": 16, "carbs": 74, "fat": null}]}, {"slug": "taco-bell", "name": "Taco Bell", "guide": "/restaurants/taco-bell/", "items": [{"name": "Cantina Chicken Bowl", "calories": 580, "protein": 26, "carbs": 55, "fat": 29}, {"name": "3 Cheese Chicken Flatbread Melt", "calories": 320, "protein": 20, "carbs": 30, "fat": 14}, {"name": "Chicken Soft Taco", "calories": 160, "protein": 12, "carbs": 16, "fat": 5}, {"name": "Soft Taco Supreme — Chicken", "calories": 180, "protein": 12, "carbs": 19, "fat": 6}, {"name": "Grilled Cheese Burrito", "calories": 690, "protein": 25, "carbs": 68, "fat": 36}, {"name": "Cheesy Double Beef Burrito", "calories": 560, "protein": 20, "carbs": 64, "fat": 25}, {"name": "Cheesy Gordita Crunch", "calories": 480, "protein": 20, "carbs": 44, "fat": 26}, {"name": "Burrito Supreme — Beef", "calories": 390, "protein": 16, "carbs": 52, "fat": 14}, {"name": "Bean Burrito", "calories": 360, "protein": 13, "carbs": 54, "fat": 10}, {"name": "Black Beans and Rice", "calories": 160, "protein": 4, "carbs": 25, "fat": 4.5}]}, {"slug": "subway", "name": "Subway", "guide": "/restaurants/subway/", "items": [{"name": "Steak Protein Bowl", "calories": 225, "protein": 34, "carbs": 7, "fat": 10}, {"name": "Buffalo Chicken Protein Bowl", "calories": 165, "protein": 32, "carbs": 7, "fat": 4}, {"name": "Grilled Chicken Protein Bowl", "calories": 165, "protein": 32, "carbs": 5, "fat": 4}, {"name": "Sweet Onion Chicken Teriyaki Protein Bowl", "calories": 225, "protein": 32, "carbs": 21, "fat": 4}, {"name": "Rotisserie Chicken Protein Bowl", "calories": 185, "protein": 30, "carbs": 3, "fat": 8}, {"name": "Turkey Breast Protein Bowl", "calories": 105, "protein": 22, "carbs": 5, "fat": 0}, {"name": "Steak & Cheese 6\" on Wheat", "calories": 395, "protein": 30, "carbs": 42, "fat": 15}, {"name": "6\" Chicken & Bacon Ranch", "calories": 445, "protein": 30, "carbs": 42, "fat": 19}, {"name": "6\" Rotisserie Chicken on Wheat", "calories": 310, "protein": 24, "carbs": 40, "fat": 6}, {"name": "6\" Tuna", "calories": 455, "protein": 21, "carbs": 39, "fat": 26}, {"name": "6\" Italian B.M.T.", "calories": 590, "protein": 26, "carbs": 44, "fat": 35}, {"name": "Veggie Delite Salad", "calories": 140, "protein": 9, "carbs": 10, "fat": 8}]}, {"slug": "starbucks", "name": "Starbucks", "guide": "/restaurants/starbucks/", "items": [{"name": "Iced Vanilla Protein Latte", "calories": 270, "protein": 29, "carbs": 31, "fat": 4}, {"name": "Protein Matcha", "calories": 300, "protein": 28, "carbs": 32, "fat": 7}, {"name": "Sugar-Free Vanilla Protein Latte", "calories": 230, "protein": 27, "carbs": 17, "fat": 6}, {"name": "Bacon, Sausage & Egg Wrap", "calories": 640, "protein": 27, "carbs": 57, "fat": 33}, {"name": "Ham & Swiss on Baguette", "calories": 510, "protein": 25, "carbs": 43, "fat": 25}, {"name": "Apples & Cheese Trio Protein Box", "calories": 470, "protein": 22, "carbs": 36, "fat": 27}, {"name": "Egg, Pesto & Mozzarella Sandwich", "calories": 390, "protein": 21, "carbs": 36, "fat": 16}, {"name": "Spinach, Feta and Egg White Wrap", "calories": 290, "protein": 20, "carbs": 34, "fat": 8}, {"name": "Chicken Bacon Protein Pocket", "calories": 310, "protein": 20, "carbs": 29, "fat": 13}, {"name": "Bacon and Gruyere Egg Bites", "calories": 300, "protein": 19, "carbs": 9, "fat": 20}, {"name": "Turkey Bacon and Egg White Sandwich", "calories": 260, "protein": 17, "carbs": 30, "fat": 9}, {"name": "Egg White and Roasted Red Pepper Egg Bites", "calories": 170, "protein": 12, "carbs": 11, "fat": 8}, {"name": "Chomps Original Beef Stick", "calories": 100, "protein": 10, "carbs": 0, "fat": 7}, {"name": "Cold Brew, black", "calories": 5, "protein": 0, "carbs": 0, "fat": 0}]}, {"slug": "wendys", "name": "Wendy’s", "guide": "/restaurants/wendys/", "items": [{"name": "Baconator", "calories": 890, "protein": 59, "carbs": 36, "fat": 58}, {"name": "Dave’s Double", "calories": 810, "protein": 50, "carbs": 37, "fat": 52}, {"name": "Cobb Salad", "calories": 660, "protein": 38, "carbs": 18, "fat": 49}, {"name": "Asiago Ranch Club Sandwich (Classic)", "calories": 670, "protein": 37, "carbs": 55, "fat": 34}, {"name": "Parmesan Caesar Salad", "calories": 520, "protein": 34, "carbs": 15, "fat": 36}, {"name": "Crispy Chicken Tenders (3 pc.)", "calories": 420, "protein": 33, "carbs": 22, "fat": 22}, {"name": "Apple Pecan Salad with Chicken (incl. 1 dressing packet)", "calories": 510, "protein": 30, "carbs": 43, "fat": 25}, {"name": "Grilled Chicken Wrap", "calories": 410, "protein": 27, "carbs": 40, "fat": 16}, {"name": "Double Stack", "calories": 380, "protein": 23, "carbs": 25, "fat": 21}, {"name": "Chili — Large", "calories": 340, "protein": 22, "carbs": 31, "fat": 15}, {"name": "Chili — Small", "calories": 280, "protein": 19, "carbs": 24, "fat": 12}, {"name": "Jr. Hamburger", "calories": 230, "protein": 12, "carbs": 24, "fat": 10}]}, {"slug": "panda-express", "name": "Panda Express", "guide": "/restaurants/panda-express/", "items": [{"name": "Double Grilled Teriyaki Chicken on Super Greens", "calories": 740, "protein": 84, "carbs": 43, "fat": 27}, {"name": "Grilled Teriyaki Chicken (entree only)", "calories": 280, "protein": 38, "carbs": 13, "fat": 9}, {"name": "String Bean Chicken Breast + Mixed Veggies", "calories": 390, "protein": 23, "carbs": 32, "fat": 19}, {"name": "Mushroom Chicken + Super Greens Bowl", "calories": 360, "protein": 21, "carbs": 29, "fat": 18}, {"name": "Kung Pao Chicken (entree)", "calories": 270, "protein": 20, "carbs": 16, "fat": 14}, {"name": "The Original Orange Chicken (entree)", "calories": 560, "protein": 19, "carbs": 63, "fat": 25}, {"name": "Broccoli Beef (entree)", "calories": 190, "protein": 17, "carbs": 14, "fat": 7}, {"name": "Black Pepper Sirloin Steak (entree)", "calories": 200, "protein": 17, "carbs": 15, "fat": 8}, {"name": "Black Pepper Chicken (entree)", "calories": 200, "protein": 15, "carbs": 9, "fat": 12}, {"name": "Super Greens Side", "calories": 180, "protein": 8, "carbs": 17, "fat": 9}, {"name": "Hot & Sour Soup (1 cup)", "calories": 140, "protein": 9, "carbs": 16, "fat": 4}]}, {"slug": "popeyes", "name": "Popeyes", "guide": "/restaurants/popeyes/", "items": [{"name": "Tenders - Blackened (3 Pieces)", "calories": 170, "protein": 28, "carbs": 2, "fat": 6}, {"name": "Tenders - Blackened (5 Pieces)", "calories": 280, "protein": 47, "carbs": 4, "fat": 9}, {"name": "Tenders - Classic or Spicy (3 Pieces)", "calories": 390, "protein": 35, "carbs": 25, "fat": 19}, {"name": "Breast (Each) - Signature Chicken Classic or Spicy", "calories": 620, "protein": 52, "carbs": 17, "fat": 30}, {"name": "Leg (Each) - Signature Chicken Classic or Spicy", "calories": 200, "protein": 15, "carbs": 9, "fat": 12}, {"name": "Chicken Sandwich - Classic", "calories": 700, "protein": 28, "carbs": 50, "fat": 42}, {"name": "Mashed Potatoes with Cajun Gravy (Reg)", "calories": 110, "protein": 3, "carbs": 13, "fat": 6}, {"name": "Red Beans & Rice (Reg)", "calories": 260, "protein": 7, "carbs": 29, "fat": 16}, {"name": "Cajun Rice (Reg)", "calories": 230, "protein": 9, "carbs": 27, "fat": 10}, {"name": "Biscuit", "calories": 230, "protein": 3, "carbs": 24, "fat": 14}]}, {"slug": "panera-bread", "name": "Panera Bread", "guide": "/restaurants/panera-bread/", "items": [{"name": "Green Goddess Cobb Salad with Chicken - Half", "calories": 290, "protein": 20, "carbs": 15, "fat": 17}, {"name": "Green Goddess Cobb Salad with Chicken - Whole", "calories": 580, "protein": 40, "carbs": 30, "fat": 34}, {"name": "Caesar with Chicken Salad - Whole", "calories": 670, "protein": 35, "carbs": 27, "fat": 47}, {"name": "Market Bowl - Sesame Ginger Chicken - Half", "calories": 470, "protein": 19, "carbs": 47, "fat": 22}, {"name": "Bacon Turkey Bravo Sandwich on Tomato Basil - Half", "calories": 430, "protein": 24, "carbs": 40, "fat": 20}, {"name": "Smokehouse BBQ Chicken on Artisan Ciabatta - Half", "calories": 410, "protein": 22, "carbs": 56, "fat": 11}, {"name": "Chicken Caesar Wrap (Grab N Go)", "calories": 480, "protein": 32, "carbs": 41, "fat": 22}, {"name": "Homestyle Chicken Noodle Soup - Bowl", "calories": 180, "protein": 14, "carbs": 21, "fat": 4.5}, {"name": "Greek Yogurt with Berries", "calories": 250, "protein": 15, "carbs": 27, "fat": 10}, {"name": "Hard Boiled Eggs", "calories": 150, "protein": 13, "carbs": 1, "fat": 11}]}, {"slug": "jersey-mikes", "name": "Jersey Mike’s", "guide": "/restaurants/jersey-mikes/", "items": [{"name": "#16 Chicken Philly - Regular - Sub in a Tub (Hot)", "calories": 380, "protein": 37, "carbs": 14, "fat": 19}, {"name": "#16 Chicken Philly - Regular - White Sub (Hot)", "calories": 680, "protein": 48, "carbs": 73, "fat": 22}, {"name": "#55 Chicken Big Kahuna - Regular - Sub in a Tub (Hot)", "calories": 430, "protein": 39, "carbs": 16, "fat": 23}, {"name": "#17 Steak Philly - Regular - Sub in a Tub (Hot)", "calories": 440, "protein": 34, "carbs": 15, "fat": 27}, {"name": "#7 Turkey and Provolone - Regular - Mike’s Way - Sub in a Tub (Cold)", "calories": 510, "protein": 34, "carbs": 7, "fat": 38}, {"name": "#7 Turkey and Provolone - Regular - Mike’s Way - White Sub (Cold)", "calories": 820, "protein": 45, "carbs": 66, "fat": 41}, {"name": "#6 Roast Beef and Provolone - Regular - Mike’s Way - Sub in a Tub (Cold)", "calories": 600, "protein": 45, "carbs": 7, "fat": 43}, {"name": "#12 Cancro Special - Regular - Mike’s Way - White Sub (Cold)", "calories": 970, "protein": 59, "carbs": 66, "fat": 51}, {"name": "#13 The Original Italian - Regular - Mike’s Way - White Sub (Cold)", "calories": 950, "protein": 46, "carbs": 70, "fat": 54}, {"name": "Mini Chocolate Chunk Cookie", "calories": 70, "protein": 1, "carbs": 9, "fat": 3}]}, {"slug": "cava", "name": "CAVA", "guide": "/restaurants/cava/", "items": [{"name": "Super Greens", "calories": 35, "protein": 3, "carbs": 6, "fat": 0.5}, {"name": "Black Lentils", "calories": 270, "protein": 18, "carbs": 37, "fat": 7}, {"name": "Saffron Basmati Rice", "calories": 290, "protein": 5, "carbs": 54, "fat": 7}, {"name": "Grilled Chicken", "calories": 250, "protein": 28, "carbs": 3, "fat": 13}, {"name": "Grilled Steak", "calories": 170, "protein": 23, "carbs": 1, "fat": 9}, {"name": "Glazed Salmon", "calories": 320, "protein": 23, "carbs": 5, "fat": 23}, {"name": "Tomato + Cucumber", "calories": 5, "protein": 0, "carbs": 1, "fat": 0}, {"name": "Fiery Broccoli", "calories": 35, "protein": 1, "carbs": 2, "fat": 2.5}, {"name": "Tzatziki", "calories": 30, "protein": 2, "carbs": 1, "fat": 2.5}, {"name": "Hummus", "calories": 50, "protein": 2, "carbs": 4, "fat": 2.5}, {"name": "Yogurt Dill", "calories": 30, "protein": 2, "carbs": 1, "fat": 2}, {"name": "Side Quarter Pita", "calories": 80, "protein": 3, "carbs": 14, "fat": 1.5}, {"name": "Greek Salad Bowl (curated)", "calories": 580, "protein": 37, "carbs": 19, "fat": 40}]}, {"slug": "sweetgreen", "name": "Sweetgreen", "guide": "/restaurants/sweetgreen/", "items": [{"name": "Mini Mezze (Kids Meal)", "calories": 295, "protein": 30, "carbs": 26, "fat": 8}, {"name": "Super Green Goddess", "calories": 465, "protein": 12, "carbs": 36, "fat": 32}, {"name": "Kale Caesar", "calories": 545, "protein": 41, "carbs": 18, "fat": 35}, {"name": "Chicken Pesto Parm", "calories": 510, "protein": 38, "carbs": 30, "fat": 24}, {"name": "Harvest Bowl", "calories": 760, "protein": 40, "carbs": 60, "fat": 42}, {"name": "Hot Honey Chicken (Warm Plate)", "calories": 875, "protein": 50, "carbs": 72, "fat": 38}, {"name": "Buffalo Chicken", "calories": 580, "protein": 37, "carbs": 30, "fat": 35}, {"name": "Guacamole Greens", "calories": 505, "protein": 27, "carbs": 32, "fat": 30}, {"name": "Crispy Rice Bowl", "calories": 680, "protein": 33, "carbs": 61, "fat": 31}, {"name": "Rosemary Focaccia", "calories": 230, "protein": 8, "carbs": 34, "fat": 7}]}, {"slug": "wingstop", "name": "Wingstop", "guide": "/restaurants/wingstop/", "items": [{"name": "Classic Wings - Plain (5 wings)", "calories": 450, "protein": 50, "carbs": 0, "fat": 25}, {"name": "Classic Wings - Plain (6 wings)", "calories": 540, "protein": 60, "carbs": 0, "fat": 30}, {"name": "Classic Wings - Plain (10 wings)", "calories": 900, "protein": 100, "carbs": 0, "fat": 50}, {"name": "Classic Wings - Original Hot (3 wings)", "calories": 270, "protein": 30, "carbs": 0, "fat": 15}, {"name": "Boneless Wings - Plain (3 pieces)", "calories": 240, "protein": 21, "carbs": 18, "fat": 13.5}, {"name": "Chicken Tenders - Plain (3 tenders)", "calories": 420, "protein": 30, "carbs": 30, "fat": 21}, {"name": "Chicken Sandwich - Plain", "calories": 610, "protein": 32, "carbs": 66, "fat": 24}, {"name": "Chicken Sandwich - Original Hot", "calories": 630, "protein": 33, "carbs": 68, "fat": 25}, {"name": "Seasoned Fries - Regular", "calories": 500, "protein": 8, "carbs": 69, "fat": 21}, {"name": "Fried Corn - Regular", "calories": 200, "protein": 6, "carbs": 24, "fat": 9}, {"name": "Veggie Sticks - Carrots", "calories": 25, "protein": 1, "carbs": 6.5, "fat": 0}, {"name": "Ranch Dip", "calories": 320, "protein": 1, "carbs": 2, "fat": 34}]}, {"slug": "jimmy-johns", "name": "Jimmy John’s", "guide": "/restaurants/jimmy-johns/", "items": [{"name": "Hunter's Club (Unwich)", "calories": 480, "protein": 42, "carbs": 5, "fat": 32}, {"name": "Hunter's Club (8\" French)", "calories": 830, "protein": 55, "carbs": 70, "fat": 34}, {"name": "Hunter's Club (16\" French)", "calories": 1650, "protein": 110, "carbs": 141, "fat": 69}, {"name": "Turkey Tom (8\" French)", "calories": 480, "protein": 23, "carbs": 48, "fat": 19}, {"name": "Turkey Tom (Unwich)", "calories": 250, "protein": 15, "carbs": 5, "fat": 17}, {"name": "Slim 4 (Unwich)", "calories": 70, "protein": 14, "carbs": 2, "fat": 0.5}, {"name": "Big John (8\" French)", "calories": 500, "protein": 26, "carbs": 47, "fat": 21}, {"name": "Vito (8\" French)", "calories": 570, "protein": 32, "carbs": 52, "fat": 26}, {"name": "Billy Club (8\" French)", "calories": 810, "protein": 50, "carbs": 73, "fat": 32}, {"name": "Little John 4", "calories": 240, "protein": 12, "carbs": 24, "fat": 10}, {"name": "Jumbo Kosher Dill Pickle", "calories": 20, "protein": 1, "carbs": 3, "fat": 0}, {"name": "Regular Jimmy Chips", "calories": 300, "protein": 3, "carbs": 33, "fat": 18}]}, {"slug": "five-guys", "name": "Five Guys", "guide": "/restaurants/five-guys/", "items": [{"name": "Little Hamburger (Mini Bun + Mini Patty)", "calories": 283, "protein": 12, "carbs": 20, "fat": 12}, {"name": "Mini Bun", "calories": 120, "protein": 3, "carbs": 20, "fat": 3}, {"name": "Little Bacon Burger (Mini Bun + Mini Patty + Bacon 2 pc, Supplier S)", "calories": 353, "protein": 17, "carbs": 20, "fat": 18}, {"name": "Hamburger (Hamburger Bun + Hamburger Patty)", "calories": 542, "protein": 23, "carbs": 35, "fat": 25}, {"name": "Hamburger Bun", "calories": 240, "protein": 7, "carbs": 35, "fat": 8}, {"name": "Bacon Burger (Hamburger Bun + Hamburger Patty + Bacon 2 pc, Supplier S)", "calories": 612, "protein": 28, "carbs": 35, "fat": 31}, {"name": "Double Burger (Hamburger Bun + 2 Hamburger Patties)", "calories": 844, "protein": 39, "carbs": 35, "fat": 42}, {"name": "Little Five Guys Style Fries", "calories": 526, "protein": 8, "carbs": 72, "fat": 23}, {"name": "Regular Five Guys Style Fries", "calories": 953, "protein": 15, "carbs": 131, "fat": 41}, {"name": "Mini Patty", "calories": 163, "protein": 9, "carbs": 0, "fat": 9}, {"name": "Hamburger Patty", "calories": 302, "protein": 16, "carbs": 0, "fat": 17}, {"name": "Bacon (2 pieces) (Supplier S)", "calories": 70, "protein": 5, "carbs": 0, "fat": 6}]}, {"slug": "shake-shack", "name": "Shake Shack", "guide": "/restaurants/shake-shack/", "items": [{"name": "Buttermilk Chicken Breast", "calories": 280, "protein": 26, "carbs": 9, "fat": 16}, {"name": "Single Hamburger", "calories": 370, "protein": 25, "carbs": 24, "fat": 18}, {"name": "Single Cheeseburger", "calories": 440, "protein": 29, "carbs": 25, "fat": 24}, {"name": "Single ShackBurger", "calories": 500, "protein": 29, "carbs": 26, "fat": 30}, {"name": "Double Hamburger", "calories": 560, "protein": 44, "carbs": 24, "fat": 30}, {"name": "Chicken Shack", "calories": 550, "protein": 33, "carbs": 34, "fat": 31}, {"name": "Chicken Bites (6 piece)", "calories": 350, "protein": 18, "carbs": 28, "fat": 18}, {"name": "Triple Hamburger", "calories": 750, "protein": 63, "carbs": 24, "fat": 43}, {"name": "Triple Cheeseburger", "calories": 950, "protein": 73, "carbs": 26, "fat": 60}, {"name": "Triple SmokeShack", "calories": 1120, "protein": 80, "carbs": 29, "fat": 74}, {"name": "Regular Fries", "calories": 470, "protein": 6, "carbs": 63, "fat": 22}, {"name": "Hot Dog", "calories": 350, "protein": 16, "carbs": 25, "fat": 22}]}, {"slug": "raising-canes", "name": "Raising Cane’s", "guide": "/restaurants/raising-canes/", "items": [{"name": "Chicken Finger (1 finger)", "calories": 130, "protein": 13, "carbs": 5, "fat": 7}, {"name": "Chicken Finger (3 fingers)", "calories": 390, "protein": 39, "carbs": 15, "fat": 21}, {"name": "Chicken Finger (4 fingers)", "calories": 520, "protein": 52, "carbs": 20, "fat": 28}, {"name": "Chicken Sandwich", "calories": 830, "protein": 47, "carbs": 69, "fat": 41}, {"name": "Crinkle-Cut Fries", "calories": 400, "protein": 5, "carbs": 50, "fat": 20}, {"name": "Texas Toast", "calories": 150, "protein": 4, "carbs": 23, "fat": 4.5}, {"name": "Coleslaw", "calories": 100, "protein": 1, "carbs": 10, "fat": 6}, {"name": "Cane's Sauce", "calories": 190, "protein": 0, "carbs": 6, "fat": 18}, {"name": "3 Finger Combo", "calories": 1050, "protein": 48, "carbs": 83, "fat": 59}, {"name": "Box Combo", "calories": 1290, "protein": 62, "carbs": 98, "fat": 72}, {"name": "Caniac Combo", "calories": 1840, "protein": 90, "carbs": 125, "fat": 108}, {"name": "Sandwich Combo", "calories": 1140, "protein": 51, "carbs": 108, "fat": 56}]}, {"slug": "burger-king", "name": "Burger King", "guide": "/restaurants/burger-king/", "items": [{"name": "WHOPPER® Sandwich (1 sandwich)", "calories": 670, "protein": 31, "carbs": 54, "fat": 39}, {"name": "WHOPPER® Sandwich with Cheese (1 sandwich)", "calories": 760, "protein": 36, "carbs": 56, "fat": 46}, {"name": "DOUBLE WHOPPER® Sandwich (1 sandwich)", "calories": 920, "protein": 52, "carbs": 54, "fat": 58}, {"name": "DOUBLE WHOPPER® Sandwich with Cheese (1 sandwich)", "calories": 1010, "protein": 56, "carbs": 56, "fat": 65}, {"name": "WHOPPER JR.® Sandwich (1 sandwich)", "calories": 330, "protein": 15, "carbs": 30, "fat": 18}, {"name": "Hamburger (1 sandwich)", "calories": 250, "protein": 13, "carbs": 29, "fat": 10}, {"name": "Cheeseburger (1 sandwich)", "calories": 290, "protein": 15, "carbs": 30, "fat": 13}, {"name": "Double Cheeseburger (1 sandwich)", "calories": 400, "protein": 24, "carbs": 30, "fat": 21}, {"name": "Bacon Double Cheeseburger (1 sandwich)", "calories": 440, "protein": 27, "carbs": 30, "fat": 24}, {"name": "Classic Royal Crispy Chicken Sandwich (1 sandwich)", "calories": 600, "protein": 31, "carbs": 54, "fat": 31}, {"name": "Original Chicken Sandwich (1 sandwich)", "calories": 680, "protein": 23, "carbs": 63, "fat": 39}, {"name": "Chicken Nuggets- 10pc (10 pieces)", "calories": 480, "protein": 22, "carbs": 30, "fat": 31}, {"name": "Chicken Nuggets- 6pc (6 pieces)", "calories": 290, "protein": 13, "carbs": 18, "fat": 19}, {"name": "Chicken Club Salad w/o dressing (1 salad)", "calories": 670, "protein": 45, "carbs": 82, "fat": 40}, {"name": "French Fries - medium*", "calories": 370, "protein": 5, "carbs": 54, "fat": 16}, {"name": "Chicken Jr. (1 sandwich)", "calories": 440, "protein": 13, "carbs": 39, "fat": 27}]}, {"slug": "dominos", "name": "Domino’s", "guide": "/restaurants/dominos/", "items": [{"name": "Chicken Parm Oven-Baked Sandwich (whole) (2 x 1/2 sandwich)", "calories": 820, "protein": 48, "carbs": 72, "fat": 38}, {"name": "Chicken Parm Oven-Baked Sandwich (1/2 sandwich)", "calories": 410, "protein": 24, "carbs": 36, "fat": 19}, {"name": "Chicken Bacon Ranch Oven-Baked Sandwich (1/2 sandwich)", "calories": 470, "protein": 22, "carbs": 35, "fat": 26}, {"name": "Buffalo Chicken Oven-Baked Sandwich (1/2 sandwich)", "calories": 420, "protein": 19, "carbs": 36, "fat": 22}, {"name": "Philly Cheese Steak Oven-Baked Sandwich (1/2 sandwich)", "calories": 370, "protein": 18, "carbs": 37, "fat": 17}, {"name": "Plain Wings (No sauce) (4 pieces)", "calories": 250, "protein": 14, "carbs": 8, "fat": 20}, {"name": "Hot Buffalo Wings (4 pieces)", "calories": 260, "protein": 15, "carbs": 9, "fat": 20}, {"name": "Boneless Chicken (3 pieces)", "calories": 170, "protein": 9, "carbs": 18, "fat": 7}, {"name": "MeatZZa, Medium Hand Tossed (1 slice (M, 1/5 pizza))", "calories": 420, "protein": 18, "carbs": 38, "fat": 21}, {"name": "Ultimate Pepperoni, Medium Hand Tossed (1 slice (M, 1/5 pizza))", "calories": 420, "protein": 17, "carbs": 38, "fat": 21}, {"name": "ExtravaganZZa, Medium Hand Tossed (1 slice (M, 1/5 pizza))", "calories": 440, "protein": 18, "carbs": 40, "fat": 22}, {"name": "Chicken Alfredo Penne Pasta (1 dish)", "calories": 590, "protein": 24, "carbs": 60, "fat": 28}, {"name": "Chicken Caesar Salad (no dressing) (1 container)", "calories": 190, "protein": 19, "carbs": 14, "fat": 7}, {"name": "Stuffed Cheesy Bread (1 piece)", "calories": 160, "protein": 5, "carbs": 15, "fat": 8}, {"name": "Garlic Bread Bites (4 pieces)", "calories": 210, "protein": 5, "carbs": 27, "fat": 9}]}, {"slug": "dunkin", "name": "Dunkin’", "guide": "/restaurants/dunkin/", "items": [{"name": "Double Sausage Breakfast Sandwich (1 sandwich)", "calories": 900, "protein": 33, "carbs": 70, "fat": 54}, {"name": "Sourdough Breakfast Sandwich (1 sandwich)", "calories": 630, "protein": 30, "carbs": 58, "fat": 31}, {"name": "Sausage, Egg and Cheese on a Plain Bagel (1 sandwich)", "calories": 680, "protein": 26, "carbs": 68, "fat": 34}, {"name": "Bacon, Egg and Cheese on a Plain Bagel (1 sandwich)", "calories": 540, "protein": 24, "carbs": 67, "fat": 19}, {"name": "Turkey Sausage Sandwich on English Muffin (1 sandwich)", "calories": 460, "protein": 22, "carbs": 39, "fat": 24}, {"name": "Sausage, Egg and Cheese on English Muffin (1 sandwich)", "calories": 560, "protein": 21, "carbs": 40, "fat": 35}, {"name": "Bacon, Egg and Cheese on Croissant (1 sandwich)", "calories": 520, "protein": 19, "carbs": 34, "fat": 34}, {"name": "Egg and Cheese on a Plain Bagel (1 sandwich)", "calories": 460, "protein": 19, "carbs": 66, "fat": 13}, {"name": "Egg and Cheese on English Muffin (1 sandwich)", "calories": 340, "protein": 14, "carbs": 38, "fat": 15}, {"name": "Egg and Cheese Wake-Up Wrap (1 wrap)", "calories": 180, "protein": 7, "carbs": 14, "fat": 10}, {"name": "Bacon, Egg and Cheese Wake-Up Wrap (1 wrap)", "calories": 220, "protein": 10, "carbs": 15, "fat": 13}, {"name": "Sausage, Egg and Cheese Wake-Up Wrap (1 wrap)", "calories": 280, "protein": 10, "carbs": 15, "fat": 20}, {"name": "Bacon & Cheddar Omelet Bites (2 omelet bites)", "calories": 280, "protein": 17, "carbs": 7, "fat": 19}, {"name": "Chicken Biscuit (1 sandwich)", "calories": 460, "protein": 21, "carbs": 46, "fat": 22}, {"name": "Hash Browns (6 pieces)", "calories": 110, "protein": 1, "carbs": 13, "fat": 6}, {"name": "Multigrain Bagel (1 bagel)", "calories": 380, "protein": 15, "carbs": 63, "fat": 8}]}, {"slug": "sonic", "name": "Sonic", "guide": "/restaurants/sonic/", "items": [{"name": "SuperSONIC Double Cheeseburger with Ketchup & Mayo (1 burger)", "calories": 1040, "protein": 50, "carbs": 54, "fat": 68}, {"name": "ORIGINAL SONIC SMASHER (TRIPLE) (1 burger)", "calories": 780, "protein": 48, "carbs": 31, "fat": 51}, {"name": "ALL-AMERICAN SONIC SMASHER (TRIPLE) (1 burger)", "calories": 790, "protein": 48, "carbs": 33, "fat": 52}, {"name": "PHILLY CHEESESTEAK SANDWICH (1 sandwich)", "calories": 740, "protein": 45, "carbs": 55, "fat": 39}, {"name": "ALL-AMERICAN SONIC SMASHER (DOUBLE) (1 burger)", "calories": 610, "protein": 35, "carbs": 32, "fat": 37}, {"name": "CHICKEN TENDERS (5 PC.) (5 pieces)", "calories": 550, "protein": 34, "carbs": 44, "fat": 26}, {"name": "CHICKEN TENDERS (3 PC.) (3 pieces)", "calories": 330, "protein": 20, "carbs": 26, "fat": 16}, {"name": "CRISPY CHICKEN SANDWICH (1 sandwich)", "calories": 520, "protein": 24, "carbs": 52, "fat": 24}, {"name": "BREAKFAST BURRITO HAM (1 burrito)", "calories": 440, "protein": 27, "carbs": 38, "fat": 20}, {"name": "BREAKFAST BURRITO BACON (1 burrito)", "calories": 470, "protein": 25, "carbs": 35, "fat": 25}, {"name": "JR DOUBLE CHEESEBURGER (1 burger)", "calories": 390, "protein": 21, "carbs": 25, "fat": 23}, {"name": "JR BACON CHEESEBURGER (1 burger)", "calories": 400, "protein": 17, "carbs": 27, "fat": 26}, {"name": "JR BREAKFAST BURRITO BACON (1 burrito)", "calories": 270, "protein": 13, "carbs": 22, "fat": 14}, {"name": "GROOVY FRIES SMALL", "calories": 260, "protein": 2, "carbs": 28, "fat": 16}, {"name": "TOTS SMALL", "calories": 250, "protein": 2, "carbs": 30, "fat": 13}]}, {"slug": "buffalo-wild-wings", "name": "Buffalo Wild Wings", "guide": "/restaurants/buffalo-wild-wings/", "items": [{"name": "15 count Grilled Chicken Dippers", "calories": 780, "protein": 184, "carbs": 0, "fat": 6}, {"name": "10 count Grilled Chicken Dippers", "calories": 520, "protein": 123, "carbs": 0, "fat": 3.5}, {"name": "5 count Grilled Chicken Dippers", "calories": 260, "protein": 61, "carbs": 0, "fat": 2}, {"name": "3 count Grilled Chicken Dippers", "calories": 160, "protein": 37, "carbs": 0, "fat": 1}, {"name": "6 count Bone-In Wings (Drums Only), no sauce", "calories": 450, "protein": 60, "carbs": 0, "fat": 23}, {"name": "6 count Bone-In Wings, no sauce", "calories": 430, "protein": 53, "carbs": 0, "fat": 24}, {"name": "6 count Boneless Wings, no sauce", "calories": 360, "protein": 29, "carbs": 20, "fat": 19}, {"name": "10 count Spicy Chicken Dippers", "calories": 1650, "protein": 109, "carbs": 127, "fat": 79}, {"name": "Grilled Chicken Breast (1 breast)", "calories": 90, "protein": 21, "carbs": 1, "fat": 1}, {"name": "Original Crispy Chicken Breast (1 breast)", "calories": 330, "protein": 25, "carbs": 21, "fat": 16}, {"name": "Grilled Classic Chicken Sandwich (1 sandwich)", "calories": 410, "protein": 27, "carbs": 34, "fat": 19}, {"name": "Classic Chicken Sandwich (1 sandwich)", "calories": 640, "protein": 31, "carbs": 55, "fat": 33}, {"name": "Garden Side Salad (1 side salad)", "calories": 90, "protein": 5, "carbs": 8, "fat": 4.5}, {"name": "Mac & Cheese (1 side)", "calories": 590, "protein": 21, "carbs": 50, "fat": 33}, {"name": "Crispy Battered French Fries, Regular", "calories": 370, "protein": 5, "carbs": 47, "fat": 18}]}]</script>
+<script>
+(function () {
+  var CHAINS = JSON.parse(document.getElementById("macro-data").textContent);
+  var chainSelect = document.getElementById("chain-select");
+  var search = document.getElementById("item-search");
+  var list = document.getElementById("item-list");
+  var tray = document.getElementById("tray");
+  var guide = document.getElementById("guide-link");
+  var qty = {};
+  var chainIndex = 0;
+
+  function fmt(n) {
+    if (n === null || n === undefined || Number.isNaN(n)) return "—";
+    var r = Math.round(n * 10) / 10;
+    return String(r);
+  }
+  function currentChain() { return CHAINS[chainIndex]; }
+  function itemKey(i) { return currentChain().slug + ":" + i; }
+
+  CHAINS.forEach(function (c, i) {
+    var opt = document.createElement("option");
+    opt.value = String(i);
+    opt.textContent = c.name;
+    chainSelect.appendChild(opt);
+  });
+
+  function totals() {
+    var cal = 0, pro = 0, carb = 0, fat = 0;
+    var carbOk = true, fatOk = true;
+    var chain = currentChain();
+    chain.items.forEach(function (item, i) {
+      var q = qty[itemKey(i)] || 0;
+      if (!q) return;
+      cal += item.calories * q;
+      pro += item.protein * q;
+      if (item.carbs === null || item.carbs === undefined) carbOk = false;
+      else carb += item.carbs * q;
+      if (item.fat === null || item.fat === undefined) fatOk = false;
+      else fat += item.fat * q;
+    });
+    return { cal: cal, pro: pro, carb: carbOk ? carb : null, fat: fatOk ? fat : null };
+  }
+
+  function renderTray() {
+    var chain = currentChain();
+    var html = [];
+    chain.items.forEach(function (item, i) {
+      var q = qty[itemKey(i)] || 0;
+      if (!q) return;
+      html.push("<p><strong>" + q + " × " + item.name.replace(/</g, "&lt;") + "</strong></p>");
+    });
+    tray.innerHTML = html.length ? html.join("") : '<p class="tray-empty">No items yet. Add a verified row from the list.</p>';
+    var t = totals();
+    document.getElementById("tot-cal").textContent = fmt(t.cal);
+    document.getElementById("tot-pro").textContent = fmt(t.pro);
+    document.getElementById("tot-carb").textContent = t.carb === null ? "—" : fmt(t.carb);
+    document.getElementById("tot-fat").textContent = t.fat === null ? "—" : fmt(t.fat);
+    document.getElementById("tot-dens").textContent = t.cal > 0 ? fmt((t.pro / t.cal) * 100) : "—";
+    var missing = [];
+    if (t.carb === null) missing.push("carbs");
+    if (t.fat === null) missing.push("fat");
+    document.getElementById("macro-note").textContent = missing.length
+      ? "This chain’s verified table does not publish " + missing.join(" and ") + " for every selected item, so that total is left blank."
+      : "";
+    var calTarget = Number(document.getElementById("cal-target").value) || 0;
+    var proTarget = Number(document.getElementById("pro-target").value) || 0;
+    var calFill = calTarget > 0 ? Math.min(t.cal / calTarget, 1) : 0;
+    var proFill = proTarget > 0 ? Math.min(t.pro / proTarget, 1) : 0;
+    document.getElementById("cal-bar").style.width = (calFill * 100) + "%";
+    document.getElementById("pro-bar").style.width = (proFill * 100) + "%";
+    document.getElementById("cal-status").textContent = fmt(t.cal) + " of " + fmt(calTarget) + " calories";
+    document.getElementById("pro-status").textContent = fmt(t.pro) + " of " + fmt(proTarget) + " g protein";
+    guide.href = chain.guide;
+    guide.textContent = "Open the full " + chain.name + " guide";
+  }
+
+  function renderList() {
+    var chain = currentChain();
+    var q = (search.value || "").toLowerCase();
+    var shown = 0;
+    list.innerHTML = "";
+    chain.items.forEach(function (item, i) {
+      if (q && item.name.toLowerCase().indexOf(q) === -1) return;
+      shown += 1;
+      var row = document.createElement("div");
+      row.className = "item-row";
+      row.setAttribute("role", "listitem");
+      var meta = item.calories + " cal · " + fmt(item.protein) + " g protein";
+      if (item.carbs !== null && item.carbs !== undefined) meta += " · " + fmt(item.carbs) + " g carbs";
+      if (item.fat !== null && item.fat !== undefined) meta += " · " + fmt(item.fat) + " g fat";
+      row.innerHTML = "<div><strong></strong><div class=\"item-meta\"></div></div><div class=\"qty\"><button type=\"button\" aria-label=\"Remove one\">−</button><span>0</span><button type=\"button\" aria-label=\"Add one\">+</button></div>";
+      row.querySelector("strong").textContent = item.name;
+      row.querySelector(".item-meta").textContent = meta;
+      var span = row.querySelector(".qty span");
+      var key = itemKey(i);
+      span.textContent = String(qty[key] || 0);
+      row.querySelectorAll("button")[0].addEventListener("click", function () {
+        qty[key] = Math.max(0, (qty[key] || 0) - 1);
+        span.textContent = String(qty[key]);
+        renderTray();
+      });
+      row.querySelectorAll("button")[1].addEventListener("click", function () {
+        qty[key] = (qty[key] || 0) + 1;
+        span.textContent = String(qty[key]);
+        renderTray();
+      });
+      list.appendChild(row);
+    });
+    document.getElementById("item-count").textContent = shown + " verified items";
+  }
+
+  chainSelect.addEventListener("change", function () {
+    chainIndex = Number(chainSelect.value) || 0;
+    qty = {};
+    search.value = "";
+    renderList();
+    renderTray();
+  });
+  search.addEventListener("input", renderList);
+  document.getElementById("cal-target").addEventListener("input", renderTray);
+  document.getElementById("pro-target").addEventListener("input", renderTray);
+  document.getElementById("reset-meal").addEventListener("click", function () {
+    qty = {};
+    renderList();
+    renderTray();
+  });
+  renderList();
+  renderTray();
+})();
+</script>
+</body>
+</html>
