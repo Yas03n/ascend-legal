@@ -16,13 +16,14 @@ Key facts: free to download with in-app purchases and a 7-day free trial; paid p
 - [In-N-Out](https://ascendfitness.ai/restaurants/in-n-out/)
 - [Cal AI alternative](https://ascendfitness.ai/cal-ai-alternative/): where Cal AI is better, where Ascend differs (workouts and meals in one plan, 137 restaurant chains), and pricing
 - [MyFitnessPal alternative](https://ascendfitness.ai/compare/myfitnesspal/): verified US MyFitnessPal pricing and features versus Ascend workouts and meals in one plan
+- [AI workout and meal planner](https://ascendfitness.ai/ai-workout-and-meal-planner/): Ascend plans workouts and meals together in one iPhone app; workout plans are rule-based, and the AI photo meal scan is the AI feature
 - [Taco Bell](https://ascendfitness.ai/restaurants/taco-bell/)
 - [Subway](https://ascendfitness.ai/restaurants/subway/)
 - [Starbucks](https://ascendfitness.ai/restaurants/starbucks/)
 - [Wendy's](https://ascendfitness.ai/restaurants/wendys/)
 - [Panda Express](https://ascendfitness.ai/restaurants/panda-express/)
-- [High-protein fast food](https://ascendfitness.ai/healthy-fast-food/): top high-protein and under-500-calorie orders across 23 verified restaurant chains
-- [Fast food calorie calculator](https://ascendfitness.ai/tools/restaurant-macro-builder/): add verified calories, protein, carbs, and fat from 23 restaurant guides
+- [High-protein fast food](https://ascendfitness.ai/healthy-fast-food/): top high-protein and under-500-calorie orders across 25 verified restaurant chains
+- [Fast food calorie calculator](https://ascendfitness.ai/tools/restaurant-macro-builder/): add verified calories, protein, carbs, and fat from 25 restaurant guides
 - [Popeyes](https://ascendfitness.ai/restaurants/popeyes/)
 - [Panera Bread](https://ascendfitness.ai/restaurants/panera-bread/)
 - [Jersey Mike's](https://ascendfitness.ai/restaurants/jersey-mikes/)
@@ -38,6 +39,8 @@ Key facts: free to download with in-app purchases and a 7-day free trial; paid p
 - [Dunkin'](https://ascendfitness.ai/restaurants/dunkin/)
 - [Sonic](https://ascendfitness.ai/restaurants/sonic/)
 - [Buffalo Wild Wings](https://ascendfitness.ai/restaurants/buffalo-wild-wings/)
+- [Olive Garden](https://ascendfitness.ai/restaurants/olive-garden/)
+- [Arby's](https://ascendfitness.ai/restaurants/arbys/)
 
 ## Blog
 - [How to start working out](https://ascendfitness.ai/blog/how-to-start-working-out/)
