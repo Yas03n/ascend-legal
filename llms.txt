@@ -24,6 +24,7 @@ Key facts: free to download with in-app purchases and a 7-day free trial; paid p
 - [Wendy's](https://ascendfitness.ai/restaurants/wendys/)
 - [Panda Express](https://ascendfitness.ai/restaurants/panda-express/)
 - [High-protein fast food](https://ascendfitness.ai/healthy-fast-food/): top high-protein and under-500-calorie orders across 25 verified restaurant chains
+- [Fast food protein study](https://ascendfitness.ai/research/fast-food-protein/): 25 chains ranked by highest-protein table item and by grams of protein per 100 calories, using only the published chain-guide tables
 - [Fast food calorie calculator](https://ascendfitness.ai/tools/restaurant-macro-builder/): add verified calories, protein, carbs, and fat from 25 restaurant guides
 - [Popeyes](https://ascendfitness.ai/restaurants/popeyes/)
 - [Panera Bread](https://ascendfitness.ai/restaurants/panera-bread/)
